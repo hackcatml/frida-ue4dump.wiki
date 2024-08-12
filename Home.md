@@ -1,6 +1,7 @@
 ## Contents
 - [How to find GUObjectArray offset manually](#how-to-find-guobjectarray-offset-manually)
 - [How to find GName offset manually](#how-to-find-gname-offset-manually)
+- [How to find Unreal Engine version](#how-to-find-unreal-engine-version)
 
 ## How to find GUObjectArray offset manually
 
@@ -27,8 +28,8 @@ or<br>
 `e1 ?? 40 b9 e2 ?? 40 b9 e3 ?? 40 39`
 ![image](https://github.com/user-attachments/assets/8a1f62ae-2eb6-4c74-92bc-bf8de2e30791)
 
-## How to find GName offset manually
 
+## How to find GName offset manually
 ### Method 1: Hooking the `operator==(FNameEntryId, EName)` function
 Find the `operator==(FNameEntryId, EName)` function in memory. The function pattern is as follows:<br>
 `?8 ?? ?? ?? 08 01 ?? 91 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 08 69 69 b8 1f 01 00 6b e0 17 9f 1a c0 03 5f d6`
@@ -56,4 +57,14 @@ Find the `FNamePool::FNamePool()` function in memory. The function pattern is as
 In the Pseudocode, you can check the GName offset. In the image below, the GName offset is 0xb07e0c0.
 <img width="623" alt="image" src="https://github.com/user-attachments/assets/b11c5594-62d2-4fdf-9252-3569384c67f2">
 
+
+## How to find Unreal Engine version
+
+Scan the memory for the Unreal Engine version using the following patterns:<br>
+UE4: `04 00 ?? 00 0? 00 00 00`<br>
+UE5: `05 00 ?? 00 ?? 00 00 00`
+
+You will find many matching addresses. There is a specific relationship between the Unreal Engine version and the discovered addresses:<br>
+The address stored at `Unreal Engine version found address + 0x40` should equal the `Unreal Engine version found address`.
+![image](https://github.com/user-attachments/assets/fd134eeb-2712-4798-8503-392651a73a45)
 
