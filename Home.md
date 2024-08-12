@@ -1,7 +1,5 @@
-- [Introduction](./Introduction)
-- [Installation](./Installation)
-- [Usage](./Usage)
-- [Contributing](./Contributing)
+- [Installation](#Installation)
+- [Usage](#Usage)
 
 ## Installation
 test
