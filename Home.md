@@ -1,1 +1,10 @@
-Welcome to the frida-ue4dump wiki!
+- [Introduction](./Introduction)
+- [Installation](./Installation)
+- [Usage](./Usage)
+- [Contributing](./Contributing)
+
+## Installation
+test
+
+## Usage
+test2
