@@ -16,16 +16,44 @@ In the Pseudocode of the function, you can find the GUObjectArray offset. In the
 You can also find the GUObjectArray offset by searching the following pattern in memory:
 
 - **Android**<br>
-"DisableDisregardForGC" or "CloseDisregardForGC" pattern<br>
+"DisableDisregardForGC" or "CloseDisregardForGC" pattern:<br>
 `?1 ?? ff ?0 ?? ?? ?? ?1 ?? ?? ?3 ?1 ?? ?? ?? 9? ?0 ?? ?? ?0 00 ?? ?? f9`<br>
 or<br>
 `?1 ?? f? ?0 ?? ?? ?? ?1 21 ?? ?? 91 ?? ?? ?? 9? ?0 ?? ?? ?0 00 ?? ?? f9`
 ![image](https://github.com/user-attachments/assets/e763593e-7071-4c73-8d61-b8848bc66b8d)
 
 - **iOS**<br>
-FUObjectArray::AllocateObjectPool(&GUObjectArray, int, int, bool); pattern<br>
+`FUObjectArray::AllocateObjectPool(&GUObjectArray, int, int, bool);` pattern:<br>
 `e1 ?? 40 b9 e2 ?? 40 b9 e3 ?? 40 39`
 ![image](https://github.com/user-attachments/assets/8a1f62ae-2eb6-4c74-92bc-bf8de2e30791)
 
 ## How to find GName offset manually
-WIP
+
+### Method 1: Hooking the `operator==(FNameEntryId, EName)` function
+Find the `operator==(FNameEntryId, EName)` function in memory. The function pattern is as follows:<br>
+`?8 ?? ?? ?? 08 01 ?? 91 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 08 69 69 b8 1f 01 00 6b e0 17 9f 1a c0 03 5f d6`
+![image](https://github.com/user-attachments/assets/4d1bf684-ba79-4729-bb73-85a02b4088fe)
+
+This function is continuously called during the execution of an Unreal Engine game, and the GName is passed to the x8 register. You can use the following hooking script to obtain the GName address:
+```javascript
+// Intercept operator==(FNameEntryId, EName) func
+Interceptor.attach(<operator==(FNameEntryId, EName) address>.add(0x8), {
+    onEnter: function(args) {
+        if (this.context.x8 != ptr(0x0) && JSON.stringify(this.context.x8).length > 10) {
+            GName = ptr(this.context.x8);
+            console.log(`[*] Got GName: ${GName}`);
+            Interceptor.detachAll();
+        }
+    }
+})
+```
+
+### Method 2: Finding the `FNamePool::FNamePool()` function
+Find the `FNamePool::FNamePool()` function in memory. The function pattern is as follows:<br>
+`c8 00 00 37 ?? ?? ?? ?? 00 00 ?? 91`
+![image](https://github.com/user-attachments/assets/0082d709-2653-4459-8995-bb2f9f0ed9c3)
+
+In the Pseudocode, you can check the GName offset. In the image below, the GName offset is 0xb07e0c0.
+<img width="623" alt="image" src="https://github.com/user-attachments/assets/b11c5594-62d2-4fdf-9252-3569384c67f2">
+
+
