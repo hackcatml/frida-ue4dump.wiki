@@ -1,5 +1,6 @@
 ## Contents
 - [How to find GUObjectArray offset manually](#how-to-find-guobjectarray-offset-manually)
+- [How to find GName offset manually](#how-to-find-gname-offset-manually)
 
 ## How to find GUObjectArray offset manually
 
@@ -25,3 +26,6 @@ or<br>
 FUObjectArray::AllocateObjectPool(&GUObjectArray, int, int, bool); pattern<br>
 `e1 ?? 40 b9 e2 ?? 40 b9 e3 ?? 40 39`
 ![image](https://github.com/user-attachments/assets/8a1f62ae-2eb6-4c74-92bc-bf8de2e30791)
+
+## How to find GName offset manually
+WIP
